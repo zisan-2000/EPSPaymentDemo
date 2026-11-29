@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.epspaymentdemo",
+      "sha256_cert_fingerprints": [
+        "A6:13:F7:0F:ED:80:10:29:27:64:48:FA:50:B0:50:5F:C8:95:F1:A6:F4:74:AE:D4:6C:92:41:27:37:73:EA:ED"
+      ]
+    }
+  }
+]
