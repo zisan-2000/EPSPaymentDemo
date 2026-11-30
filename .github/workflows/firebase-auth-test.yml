@@ -1,0 +1,42 @@
+name: Firebase Authentication Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/firebase-auth-test.yml'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  firebase-auth-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Authenticate with Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Setup Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Verify Google Cloud Authentication
+        run: |
+          gcloud auth print-access-token > /dev/null
+          echo "Google Cloud authentication successful"
+
+      - name: Verify Firebase App Distribution Access
+        run: |
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+            "https://firebaseappdistribution.googleapis.com/v1/projects/157350177387/testers?pageSize=1" \
+            -o /dev/null
+          echo "Firebase App Distribution access successful"
