@@ -67,6 +67,9 @@ jobs:
           chmod 600 "$HOME/.android/debug.keystore"
 
       - name: Build Debug APK
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: '1.0.${{ github.run_number }}'
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Verify APK Signing Certificate
