@@ -24,8 +24,9 @@ val callbackProperties = Properties().apply {
     rootProject.file("tools/eps-callback/callback.properties").inputStream().use { load(it) }
 }
 val callbackHost = callbackProperties.getProperty("EPS_CALLBACK_HOST")
-require(callbackHost != null && callbackHost.matches(Regex("[a-z0-9-]+\\.ngrok-free\\.(dev|app)"))) {
-    "Configure the exact ngrok HTTPS host in tools/eps-callback/callback.properties"
+
+require(callbackHost == "epspaymentdemo.web.app") {
+    "Configure the correct Firebase HTTPS host in tools/eps-callback/callback.properties"
 }
 
 android {
