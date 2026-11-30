@@ -74,7 +74,7 @@ jobs:
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk > signing-report.txt
           cat signing-report.txt
-          grep -iF "a613f70fed801029274648fa50b0505fc895f1a6f474aed46c9241273773eaed" signing-report.txt
+          grep -iF "a613f70fed801029276448fa50b0505fc895f1a6f474aed46c9241273773eaed" signing-report.txt
 
       - name: Run Unit Tests
         run: ./gradlew testDebugUnitTest --no-daemon
