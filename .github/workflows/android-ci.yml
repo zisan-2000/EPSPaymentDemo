@@ -55,8 +55,26 @@ jobs:
       - name: Grant Gradle Permission
         run: chmod +x gradlew
 
+      - name: Restore Android Debug Keystore
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE_BASE64"
+          mkdir -p "$HOME/.android"
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+          chmod 600 "$HOME/.android/debug.keystore"
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK Signing Certificate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk > signing-report.txt
+          cat signing-report.txt
+          grep -iF "a613f70fed801029274648fa50b0505fc895f1a6f474aed46c9241273773eaed" signing-report.txt
 
       - name: Run Unit Tests
         run: ./gradlew testDebugUnitTest --no-daemon
