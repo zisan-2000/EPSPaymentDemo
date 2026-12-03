@@ -1,9 +1,7 @@
-
 package com.example.epspaymentdemo.ui.components
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 
 @Composable
 fun BottomNavBar(
@@ -12,19 +10,23 @@ fun BottomNavBar(
 ) {
 
     val items = listOf(
-        "Authentication",
+        "Home",
+        "Auth",
         "Checkout",
-        "Verify"
+        "Verify",
+        "Cart"
     )
 
     val symbols = listOf(
+        "⌂",
         "⚿",
         "▣",
-        "✓"
+        "✓",
+        "🛒"
     )
 
     NavigationBar(
-        containerColor = Color.White
+        containerColor = MaterialTheme.colorScheme.surface
     ) {
 
         items.forEachIndexed { index, item ->
@@ -46,11 +48,21 @@ fun BottomNavBar(
                 },
 
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color(0xFF2563EB),
-                    selectedTextColor = Color(0xFF2563EB),
-                    indicatorColor = Color(0xFFEFF6FF),
-                    unselectedIconColor = Color(0xFF64748B),
-                    unselectedTextColor = Color(0xFF64748B)
+
+                    selectedIconColor =
+                        MaterialTheme.colorScheme.primary,
+
+                    selectedTextColor =
+                        MaterialTheme.colorScheme.primary,
+
+                    indicatorColor =
+                        MaterialTheme.colorScheme.primaryContainer,
+
+                    unselectedIconColor =
+                        MaterialTheme.colorScheme.onSurfaceVariant,
+
+                    unselectedTextColor =
+                        MaterialTheme.colorScheme.onSurfaceVariant
                 )
             )
         }
