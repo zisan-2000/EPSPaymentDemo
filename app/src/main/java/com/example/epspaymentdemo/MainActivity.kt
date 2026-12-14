@@ -39,6 +39,19 @@ import com.example.epspaymentdemo.ui.theme.EPSPaymentDemoTheme
 import com.example.epspaymentdemo.viewmodel.PaymentViewModel
 import com.example.epspaymentdemo.viewmodel.CartViewModel
 
+import com.example.epspaymentdemo.gps.GpsPermissionScreen
+import com.example.epspaymentdemo.gps.GpsLocationScreen
+import com.example.epspaymentdemo.gps.FusedLocationScreen
+import com.example.epspaymentdemo.gps.HighAccuracyScreen
+import com.example.epspaymentdemo.gps.HybridLocationScreen
+import com.example.epspaymentdemo.gps.LastKnownLocationScreen
+import com.example.epspaymentdemo.gps.CurrentLocationScreen
+import com.example.epspaymentdemo.gps.LocationSettingsScreen
+import com.example.epspaymentdemo.gps.LocationPriorityScreen
+import com.example.epspaymentdemo.gps.LocationRecoveryScreen
+import com.example.epspaymentdemo.gps.LiveTrackingScreen
+import org.maplibre.android.MapLibre
+import com.example.epspaymentdemo.gps.MapLibreTestScreen
 
 class MainActivity : ComponentActivity() {
 
@@ -75,6 +88,8 @@ class MainActivity : ComponentActivity() {
 
         super.onCreate(savedInstanceState)
 
+        MapLibre.getInstance(this)
+
         handleReturn(intent)
 
         enableEdgeToEdge(
@@ -87,17 +102,20 @@ class MainActivity : ComponentActivity() {
 
         setContent {
 
-            EPSPaymentDemoTheme {
-
-                EpsMainScreen(
-
-                    paymentViewModel = paymentViewModel,
-
-                    cartViewModel = cartViewModel,
-
-                    checkoutRequest = checkoutRequest
-                )
+            MaterialTheme {
+                LiveTrackingScreen()
             }
+//            EPSPaymentDemoTheme {
+//
+//                EpsMainScreen(
+//
+//                    paymentViewModel = paymentViewModel,
+//
+//                    cartViewModel = cartViewModel,
+//
+//                    checkoutRequest = checkoutRequest
+//                )
+//            }
         }
     }
 }

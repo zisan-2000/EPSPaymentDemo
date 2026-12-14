@@ -128,5 +128,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
+    implementation(libs.play.services.location)
+    // Google Maps Compose
+    implementation(libs.maplibre.android)
 
 }
